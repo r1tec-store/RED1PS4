@@ -104,6 +104,50 @@ a{color:#ff5a52;text-decoration:none;}
 .panel .extra{margin-top:14px;font-size:12px;color:#8d8d96;line-height:1.6;}
 .foot{margin-top:34px;font-size:11px;color:#55555c;letter-spacing:1px;line-height:1.8;}
 .foot a{color:#8d8d96;}
+
+/* unified payload badge */
+.unified{display:inline-block;margin:10px 0 0 0;font-size:12px;color:#ffe08a;
+  border:1px solid rgba(255,196,0,.5);border-radius:40px;padding:6px 16px;background:rgba(255,196,0,.08);}
+.unified b{color:#ffc400;}
+
+/* firmware auto-detect banner */
+.detect{display:none;margin:16px auto 0 auto;max-width:560px;font-size:14px;
+  border-radius:12px;padding:12px 16px;border:1px solid rgba(60,200,120,.5);
+  background:rgba(60,200,120,.09);color:#d6ffe6;}
+.detect.show{display:block;}
+.detect.miss{border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.07);color:#ffe9b0;}
+.detect b{color:#fff;}
+
+/* staged status cards */
+.stages{margin:34px auto 0 auto;max-width:720px;font-size:0;}
+.stg{display:inline-block;width:100%;padding:8px 0;font-size:16px;vertical-align:top;}
+.scard{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 18px;text-align:right;direction:rtl;}
+.scard.ok{border-color:rgba(60,200,120,.5);background:rgba(60,200,120,.07);}
+.scard.warn{border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.06);}
+.scard.err{border-color:rgba(225,60,60,.5);background:rgba(225,60,60,.07);}
+.scard .ic{font-size:26px;line-height:1;margin-left:12px;vertical-align:middle;}
+.scard .txt{display:inline-block;vertical-align:middle;}
+.scard .st{display:block;font-size:11px;letter-spacing:2px;color:#8d8d96;margin-bottom:3px;direction:ltr;text-align:right;}
+.scard .m1{font-size:16px;font-weight:700;color:#fff;}
+.scard .m2{font-size:13px;color:#c5c5cc;margin-top:2px;}
+
+/* launch overlay (Stage 1 cache) */
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(5,4,6,.93);display:none;z-index:50;overflow:auto;}
+.ov.show{display:block;}
+.ovbox{max-width:520px;margin:7% auto 0 auto;background:#120a0c;border:1px solid rgba(225,6,0,.5);
+  border-radius:18px;padding:26px 24px;box-shadow:0 0 44px rgba(225,6,0,.45);text-align:center;}
+.ovbox .big{font-size:40px;margin:0 0 8px 0;}
+.ovbox h2{margin:0 0 4px 0;font-size:20px;color:#fff;letter-spacing:1px;}
+.ovbox .en{font-size:13px;color:#7fe0a0;letter-spacing:1px;margin:0 0 14px 0;}
+.ovbox .ar{direction:rtl;font-size:16px;color:#e9e9ee;line-height:1.9;margin:0 0 6px 0;}
+.ovbox .ar b{color:#ffd24a;}
+.ovbox .cont{display:block;width:100%;margin:18px 0 10px 0;cursor:pointer;border:0;border-radius:14px;
+  padding:18px 10px;font-size:18px;font-weight:800;letter-spacing:2px;color:#fff;
+  background:linear-gradient(180deg,#ff1a12,#b30400);box-shadow:0 8px 24px rgba(225,6,0,.5);}
+.ovbox .cont:hover{box-shadow:0 12px 30px rgba(225,6,0,.65);}
+.ovbox .cancel{display:inline-block;cursor:pointer;background:none;border:0;color:#8d8d96;font-size:13px;margin-top:4px;}
+.ovbox .cancel:hover{color:#ccc;}
+
 @media(max-width:560px){
   .brand{font-size:34px;}
   .fw{width:33.33%;}
@@ -117,6 +161,10 @@ a{color:#ff5a52;text-decoration:none;}
   <p class="tag">Homebrew Enabler</p>
   <h1 class="brand">RED1<b>PS4</b> JAILBREAK</h1>
   <div class="range">Firmware 9.00 &rarr; 14.03 &nbsp;&bull;&nbsp; Run it on your PS4 browser</div>
+  <br>
+  <div class="unified">&#128142; <b>Unified payload</b> &mdash; one golden payload, valid for all 9.00+ firmwares</div>
+
+  <div class="detect" id="detect"></div>
 
   <p class="step">Step 1 &mdash; Select your firmware</p>
   <p class="hint">Settings &rarr; System &rarr; System Information to check your version.</p>
@@ -134,6 +182,34 @@ a{color:#ff5a52;text-decoration:none;}
 
   <button class="launch" id="go" disabled>Select firmware first</button>
   <p class="target" id="target">&nbsp;</p>
+
+  <p class="step">&mdash; مراحل العملية / Process stages &mdash;</p>
+  <div class="stages">
+    <div class="stg"><div class="scard warn">
+      <span class="ic">&#128993;</span>
+      <span class="txt">
+        <span class="st">STAGE 1 &mdash; CACHE</span>
+        <span class="m1">Cache Installed Successfully</span>
+        <span class="m2">المرجو الخروج و إعادة تشغيل المتصفح ثم فتح الصفحة من جديد</span>
+      </span>
+    </div></div>
+    <div class="stg"><div class="scard ok">
+      <span class="ic">&#9989;</span>
+      <span class="txt">
+        <span class="st">STAGE 3 &mdash; SUCCESS</span>
+        <span class="m1">تمت العملية بنجاح</span>
+        <span class="m2">يمكنك الخروج و الاستمتاع باللعب</span>
+      </span>
+    </div></div>
+    <div class="stg"><div class="scard err">
+      <span class="ic">&#128308;</span>
+      <span class="txt">
+        <span class="st">STAGE 3 &mdash; FAILED</span>
+        <span class="m1">فشل العملية</span>
+        <span class="m2">أعد تشغيل الجهاز ثم حاول من جديد</span>
+      </span>
+    </div></div>
+  </div>
 
   <div class="panel">
     <h3>How to jailbreak</h3>
@@ -155,6 +231,22 @@ a{color:#ff5a52;text-decoration:none;}
     RED1PS4 JAILBREAK
   </p>
 
+</div>
+
+<!-- Stage 1 overlay shown on launch -->
+<div class="ov" id="ov">
+  <div class="ovbox">
+    <div class="big">&#128993;</div>
+    <h2 id="ovfw">STAGE 1 &mdash; CACHE</h2>
+    <p class="en">Cache Installed Successfully</p>
+    <p class="ar">
+      سيتم الآن تثبيت الكاش لإصدارك.<br>
+      عند ظهور رسالة <b>Cache Installed Successfully</b> &mdash;
+      <b>اخرج و أعد تشغيل المتصفح</b> ثم افتح الصفحة من جديد و شغّلها مرة أخرى.
+    </p>
+    <button class="cont" id="ovgo">&#9889; متابعة / CONTINUE</button>
+    <button class="cancel" id="ovx">&times; إلغاء / cancel</button>
+  </div>
 </div>
 
 <script type="text/javascript">
@@ -262,13 +354,69 @@ a{color:#ff5a52;text-decoration:none;}
     }
   }
 
+  /* Stage 1 overlay -> then go to the exploit host */
+  var ov    = document.getElementById("ov");
+  var ovFw  = document.getElementById("ovfw");
+  var ovGo  = document.getElementById("ovgo");
+  var ovX   = document.getElementById("ovx");
+
+  function openOverlay(){
+    ovFw.innerHTML = "STAGE 1 &mdash; CACHE &bull; FW " + selected;
+    ov.className = "ov show";
+  }
+  function closeOverlay(){ ov.className = "ov"; }
+
   goBtn.onclick = function(){
     if (!selected){ return; }
-    window.location.href = targetUrl();
+    openOverlay();
   };
+  ovGo.onclick = function(){ window.location.href = targetUrl(); };
+  ovX.onclick  = closeOverlay;
+  ov.onclick   = function(e){ if (e.target === ov){ closeOverlay(); } };
 
   /* keep the manual-download link correct too */
   document.getElementById("dl").href = payloadUrl();
+
+  /* ---- auto-detect firmware from the PS4 browser user-agent ---- */
+  function btnFor(v){
+    var all = grid.getElementsByTagName("button"), k;
+    for (k = 0; k < all.length; k++){
+      if (all[k].getAttribute("data-fw") === v){ return all[k]; }
+    }
+    return null;
+  }
+  function nearestFw(num){
+    var best = null, bestDiff = 1e9, k, d;
+    for (k = 0; k < FW.length; k++){
+      d = Math.abs(parseFloat(FW[k]) - num);
+      if (d < bestDiff){ bestDiff = d; best = FW[k]; }
+    }
+    return best;
+  }
+  function detectFirmware(){
+    var box = document.getElementById("detect");
+    var ua = navigator.userAgent || "";
+    var m = ua.match(/PlayStation\s*4[^0-9]*([0-9]+\.[0-9]+)/i);
+    if (!m){
+      /* not a PS4 browser (or version hidden) -> stay manual */
+      return;
+    }
+    var ver = m[1];
+    var num = parseFloat(ver);
+    var exact = btnFor(ver);
+    var chosen = exact ? ver : nearestFw(num);
+    var b = btnFor(chosen);
+    if (b){ pick(chosen, b); }
+    var route = (chosen === "9.00") ? "PSFree cache" : "g2all host";
+    if (exact){
+      box.className = "detect show";
+      box.innerHTML = "&#127918; Detected firmware <b>" + ver + "</b> &mdash; routed to " + route + ". Tap another version to override.";
+    } else {
+      box.className = "detect show miss";
+      box.innerHTML = "&#127918; Detected PS4 firmware <b>" + ver + "</b> &mdash; using nearest listed <b>" + chosen + "</b> (" + route + "). Tap to change.";
+    }
+  }
+  detectFirmware();
 
   update();
 })();
