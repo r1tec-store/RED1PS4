@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#e10600">
+<title>RED1PS4 JAILBREAK</title>
+<style>
+/* ---- RED1PS4 JAILBREAK ---- PS4-browser safe (old WebKit / ES5 / no flex-gap) ---- */
+html,body{margin:0;padding:0;}
+body{
+  background:#070709;
+  background:radial-gradient(circle at 50% 0%,#1a0406 0%,#090406 42%,#050506 100%);
+  color:#f2f2f4;
+  font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+  -webkit-text-size-adjust:none;
+  text-align:center;
+  min-height:100%;
+}
+*{box-sizing:border-box;}
+a{color:#ff5a52;text-decoration:none;}
+
+.wrap{max-width:960px;margin:0 auto;padding:26px 16px 60px 16px;}
+
+/* header */
+.brand{
+  font-size:46px;line-height:1.05;font-weight:800;letter-spacing:2px;
+  margin:10px 0 2px 0;
+  color:#fff;
+  text-shadow:0 0 14px rgba(225,6,0,.75),0 0 34px rgba(225,6,0,.45);
+}
+.brand b{color:#e10600;}
+.tag{font-size:13px;letter-spacing:5px;color:#8a8a93;text-transform:uppercase;margin:0 0 4px 0;}
+.range{display:inline-block;margin:14px 0 2px 0;font-size:13px;color:#cfcfd4;
+  border:1px solid rgba(225,6,0,.5);border-radius:40px;padding:6px 16px;
+  background:rgba(225,6,0,.08);}
+
+/* step labels */
+.step{margin:34px 0 10px 0;font-size:12px;letter-spacing:4px;color:#e10600;text-transform:uppercase;}
+.hint{font-size:13px;color:#8d8d96;margin:0 0 16px 0;}
+
+/* firmware grid (float-based, no flex-gap) */
+.grid{margin:0 auto;max-width:720px;font-size:0;}
+.fw{
+  display:inline-block;width:25%;padding:7px;font-size:16px;vertical-align:top;
+}
+.fw button{
+  width:100%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.04);
+  color:#e9e9ee;border-radius:12px;padding:16px 4px;
+  font-size:18px;font-weight:700;letter-spacing:1px;
+  -webkit-transition:all .15s ease;transition:all .15s ease;
+}
+.fw button:hover,.fw button:focus{border-color:#e10600;color:#fff;background:rgba(225,6,0,.16);outline:none;}
+.fw button.sel{
+  border-color:#e10600;color:#fff;
+  background:linear-gradient(180deg,#e10600,#9a0400);
+  box-shadow:0 0 18px rgba(225,6,0,.6);
+}
+.fw small{display:block;font-size:11px;font-weight:400;color:#9a9aa3;margin-top:4px;letter-spacing:0;}
+.fw button.sel small{color:#ffd7d5;}
+
+/* golden toggle */
+.gold{
+  margin:26px auto 4px auto;max-width:520px;cursor:pointer;
+  border:1px solid rgba(255,196,0,.4);border-radius:14px;
+  background:rgba(255,196,0,.06);padding:16px 18px;text-align:left;
+  -webkit-transition:all .15s ease;transition:all .15s ease;
+}
+.gold:hover{border-color:#ffc400;}
+.gold.on{border-color:#ffc400;background:rgba(255,196,0,.14);box-shadow:0 0 16px rgba(255,196,0,.35);}
+.gold .dot{
+  display:inline-block;width:40px;height:22px;border-radius:20px;vertical-align:middle;
+  background:#333;position:relative;margin-right:12px;-webkit-transition:all .15s;transition:all .15s;
+}
+.gold .dot i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#bbb;-webkit-transition:all .15s;transition:all .15s;}
+.gold.on .dot{background:#ffc400;}
+.gold.on .dot i{left:20px;background:#3a2b00;}
+.gold .lbl{display:inline-block;vertical-align:middle;}
+.gold .lbl b{color:#ffd24a;font-size:15px;letter-spacing:1px;}
+.gold .lbl span{display:block;font-size:12px;color:#9a9aa3;margin-top:2px;}
+
+/* launch */
+.launch{
+  display:block;width:100%;max-width:520px;margin:24px auto 0 auto;cursor:pointer;
+  border:0;border-radius:16px;padding:22px 10px;
+  font-size:22px;font-weight:800;letter-spacing:3px;color:#fff;text-transform:uppercase;
+  background:linear-gradient(180deg,#ff1a12,#b30400);
+  box-shadow:0 10px 30px rgba(225,6,0,.5);
+  -webkit-transition:all .15s ease;transition:all .15s ease;
+}
+.launch:hover,.launch:focus{-webkit-transform:translateY(-2px);transform:translateY(-2px);box-shadow:0 14px 38px rgba(225,6,0,.65);outline:none;}
+.launch[disabled]{background:#2a2a30;color:#5e5e66;box-shadow:none;cursor:default;-webkit-transform:none;transform:none;}
+.target{font-size:12px;color:#8d8d96;margin:12px 0 0 0;min-height:16px;}
+.target b{color:#ff5a52;}
+.target.goldline b{color:#ffd24a;}
+
+/* steps / footer */
+.panel{margin:40px auto 0 auto;max-width:720px;text-align:left;
+  border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.02);padding:20px 22px;}
+.panel h3{margin:0 0 10px 0;font-size:13px;letter-spacing:3px;color:#e10600;text-transform:uppercase;}
+.panel ol{margin:0;padding-left:20px;color:#c5c5cc;font-size:14px;line-height:1.7;}
+.panel .extra{margin-top:14px;font-size:12px;color:#8d8d96;line-height:1.6;}
+.foot{margin-top:34px;font-size:11px;color:#55555c;letter-spacing:1px;line-height:1.8;}
+.foot a{color:#8d8d96;}
+@media(max-width:560px){
+  .brand{font-size:34px;}
+  .fw{width:33.33%;}
+  .fw button{font-size:16px;padding:14px 2px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="tag">Homebrew Enabler</p>
+  <h1 class="brand">RED1<b>PS4</b> JAILBREAK</h1>
+  <div class="range">Firmware 9.00 &rarr; 14.03 &nbsp;&bull;&nbsp; Run it on your PS4 browser</div>
+
+  <p class="step">Step 1 &mdash; Select your firmware</p>
+  <p class="hint">Settings &rarr; System &rarr; System Information to check your version.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="step">Step 2 &mdash; Payload</p>
+  <div class="gold" id="gold" role="button" tabindex="0">
+    <span class="dot"><i></i></span>
+    <span class="lbl">
+      <b>GOLDEN PAYLOAD</b>
+      <span>Load RED1PS4's bundled golden payload (payload.bin). Leave off to use the host's default.</span>
+    </span>
+  </div>
+
+  <button class="launch" id="go" disabled>Select firmware first</button>
+  <p class="target" id="target">&nbsp;</p>
+
+  <div class="panel">
+    <h3>How to jailbreak</h3>
+    <ol>
+      <li>On your <b>PS4</b>, open the Web Browser (or the User's Guide, then edit the URL).</li>
+      <li>Go to this page's address, pick your exact <b>firmware</b> above.</li>
+      <li>Turn on <b>Golden Payload</b> if you want the bundled payload, then press <b>LAUNCH EXPLOIT</b>.</li>
+      <li>Let the exploit run &mdash; keep the console awake. On success the payload loads (GoldHEN / HEN menu appears).</li>
+      <li>If it fails, press &lambda;/back and re-run. First boot after a restart is the most reliable.</li>
+    </ol>
+    <p class="extra">
+      Direct golden payload: <a id="dl" href="payload.bin" download>payload.bin</a> (324 KB) &mdash; send it to your console on port 9020 with any PS4 payload sender if you prefer manual loading.
+    </p>
+  </div>
+
+  <p class="foot">
+    Exploit hosts: 9.00 &rarr; PSFree (kmeps4) &bull; 9.03&ndash;14.03 &rarr; g2all (gamerhack).<br>
+    For use on hardware you own, to run homebrew. Nothing is stored or sent anywhere by this page.<br>
+    RED1PS4 JAILBREAK
+  </p>
+
+</div>
+
+<script type="text/javascript">
+/* ------- RED1PS4 routing ------- ES5 only, PS4 WebKit safe ------- */
+(function(){
+  "use strict";
+
+  /* Host endpoints (as requested) */
+  var HOST_900  = "https://kmeps4.github.io/PSFree/";     /* 9.00 cache  */
+  var HOST_REST = "https://gamerhack.github.io/g2all/";   /* 9.03 - 14.03 */
+
+  /* Absolute URL to our bundled golden payload, built from wherever this page is served */
+  function payloadUrl(){
+    var base = window.location.href.split("#")[0].split("?")[0];
+    var i = base.lastIndexOf("/");
+    return (i >= 0 ? base.substring(0, i + 1) : base) + "payload.bin";
+  }
+
+  /* Firmware list across the whole requested range */
+  var FW = [
+    "9.00","9.03","9.04","9.50","9.60","10.00",
+    "10.01","10.50","10.70","10.71","11.00","11.02",
+    "11.50","11.52","12.00","12.02","12.50","12.52",
+    "13.00","13.50","14.00","14.03"
+  ];
+
+  var selected = null;
+  var golden = false;
+
+  var grid   = document.getElementById("grid");
+  var goBtn  = document.getElementById("go");
+  var goldBx = document.getElementById("gold");
+  var target = document.getElementById("target");
+
+  /* build firmware buttons */
+  var i, cell, btn;
+  for (i = 0; i < FW.length; i++){
+    cell = document.createElement("div");
+    cell.className = "fw";
+    btn = document.createElement("button");
+    btn.setAttribute("type","button");
+    btn.setAttribute("data-fw", FW[i]);
+    btn.innerHTML = FW[i] + "<small>" + (FW[i] === "9.00" ? "PSFree" : "g2all") + "</small>";
+    btn.onclick = (function(v, b){
+      return function(){ pick(v, b); };
+    })(FW[i], btn);
+    cell.appendChild(btn);
+    grid.appendChild(cell);
+  }
+
+  function clearSel(){
+    var all = grid.getElementsByTagName("button"), k;
+    for (k = 0; k < all.length; k++){ all[k].className = ""; }
+  }
+
+  function pick(v, b){
+    selected = v;
+    clearSel();
+    b.className = "sel";
+    update();
+  }
+
+  function toggleGold(){
+    golden = !golden;
+    goldBx.className = golden ? "gold on" : "gold";
+    update();
+  }
+  goldBx.onclick = toggleGold;
+  goldBx.onkeydown = function(e){
+    var c = e.keyCode || e.which;
+    if (c === 13 || c === 32){ e.preventDefault(); toggleGold(); }
+  };
+
+  function hostFor(v){
+    return (v === "9.00") ? HOST_900 : HOST_REST;
+  }
+
+  function targetUrl(){
+    var url = hostFor(selected);
+    if (golden){
+      var sep = (url.indexOf("?") >= 0) ? "&" : "?";
+      /* pass the golden payload to the host loader; harmless if the host ignores it */
+      url = url + sep + "payload=" + encodeURIComponent(payloadUrl());
+    }
+    return url;
+  }
+
+  function update(){
+    if (!selected){
+      goBtn.disabled = true;
+      goBtn.innerHTML = "Select firmware first";
+      target.className = "target";
+      target.innerHTML = "&nbsp;";
+      return;
+    }
+    goBtn.disabled = false;
+    goBtn.innerHTML = "&#9889; LAUNCH EXPLOIT";
+    var hostName = (selected === "9.00") ? "PSFree cache" : "g2all host";
+    if (golden){
+      target.className = "target goldline";
+      target.innerHTML = "FW <b>" + selected + "</b> &rarr; " + hostName + " &bull; <b>Golden payload</b>";
+    } else {
+      target.className = "target";
+      target.innerHTML = "FW <b>" + selected + "</b> &rarr; " + hostName;
+    }
+  }
+
+  goBtn.onclick = function(){
+    if (!selected){ return; }
+    window.location.href = targetUrl();
+  };
+
+  /* keep the manual-download link correct too */
+  document.getElementById("dl").href = payloadUrl();
+
+  update();
+})();
+</script>
+</body>
+</html>
