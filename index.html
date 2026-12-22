@@ -153,6 +153,52 @@ a{color:#ff5a52;text-decoration:none;}
   .fw{width:33.33%;}
   .fw button{font-size:16px;padding:14px 2px;}
 }
+
+/* ================= SMOOTHNESS LAYER (additive only) ================= */
+html{scroll-behavior:smooth;}
+body{-webkit-tap-highlight-color:rgba(0,0,0,0);touch-action:manipulation;}
+
+@-webkit-keyframes rise{from{opacity:0;-webkit-transform:translateY(16px);}to{opacity:1;-webkit-transform:translateY(0);}}
+@keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+@-webkit-keyframes glow{0%,100%{text-shadow:0 0 14px rgba(225,6,0,.65),0 0 34px rgba(225,6,0,.35);}50%{text-shadow:0 0 22px rgba(225,6,0,.95),0 0 50px rgba(225,6,0,.6);}}
+@keyframes glow{0%,100%{text-shadow:0 0 14px rgba(225,6,0,.65),0 0 34px rgba(225,6,0,.35);}50%{text-shadow:0 0 22px rgba(225,6,0,.95),0 0 50px rgba(225,6,0,.6);}}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@-webkit-keyframes pop{from{opacity:0;-webkit-transform:scale(.94);}to{opacity:1;-webkit-transform:scale(1);}}
+@keyframes pop{from{opacity:0;transform:scale(.94);}to{opacity:1;transform:scale(1);}}
+
+/* staged entrance for the main sections */
+.wrap>*{-webkit-animation:rise .55s both cubic-bezier(.22,.61,.36,1);animation:rise .55s both cubic-bezier(.22,.61,.36,1);}
+.wrap>.tag{-webkit-animation-delay:.02s;animation-delay:.02s;}
+.wrap>.brand{-webkit-animation:rise .6s both cubic-bezier(.22,.61,.36,1),glow 3.6s 1.2s infinite ease-in-out;animation:rise .6s both cubic-bezier(.22,.61,.36,1),glow 3.6s 1.2s infinite ease-in-out;}
+.wrap>.range{-webkit-animation-delay:.12s;animation-delay:.12s;}
+.wrap>.unified{-webkit-animation-delay:.18s;animation-delay:.18s;}
+.wrap>.step{-webkit-animation-delay:.22s;animation-delay:.22s;}
+.wrap>.hint{-webkit-animation-delay:.26s;animation-delay:.26s;}
+.wrap>.grid{-webkit-animation-delay:.30s;animation-delay:.30s;}
+
+/* smoother, snappier interactive feedback (last rule wins) */
+.fw button{-webkit-transition:border-color .2s,background .2s,box-shadow .2s,color .2s,-webkit-transform .12s cubic-bezier(.22,.61,.36,1);transition:border-color .2s,background .2s,box-shadow .2s,color .2s,transform .12s cubic-bezier(.22,.61,.36,1);}
+.fw button:active{-webkit-transform:scale(.94);transform:scale(.94);}
+.fw button.sel{-webkit-animation:pop .25s both;animation:pop .25s both;}
+.launch{-webkit-transition:-webkit-transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,background .2s;transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s,background .2s;}
+.launch:active{-webkit-transform:scale(.97);transform:scale(.97);}
+.gold,.scard,.detect{-webkit-transition:all .2s cubic-bezier(.22,.61,.36,1);transition:all .2s cubic-bezier(.22,.61,.36,1);}
+.detect.show{-webkit-animation:rise .4s both;animation:rise .4s both;}
+
+/* overlay pop-in */
+.ovbox{-webkit-animation:pop .26s both cubic-bezier(.22,.61,.36,1);animation:pop .26s both cubic-bezier(.22,.61,.36,1);}
+
+/* launch spinner */
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.35);
+  border-top-color:#fff;border-radius:50%;vertical-align:middle;margin-left:10px;
+  -webkit-animation:spin .7s linear infinite;animation:spin .7s linear infinite;}
+.cont.loading{opacity:.9;pointer-events:none;}
+
+@media (prefers-reduced-motion: reduce){
+  *{-webkit-animation:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
 </style>
 </head>
 <body>
@@ -291,7 +337,7 @@ a{color:#ff5a52;text-decoration:none;}
     btn.setAttribute("data-fw", FW[i]);
     btn.innerHTML = FW[i] + "<small>" + (FW[i] === "9.00" ? "PSFree" : "g2all") + "</small>";
     btn.onclick = (function(v, b){
-      return function(){ pick(v, b); };
+      return function(){ pick(v, b); smoothTo(goBtn); };
     })(FW[i], btn);
     cell.appendChild(btn);
     grid.appendChild(cell);
@@ -360,6 +406,11 @@ a{color:#ff5a52;text-decoration:none;}
   var ovGo  = document.getElementById("ovgo");
   var ovX   = document.getElementById("ovx");
 
+  function smoothTo(el){
+    if (!el){ return; }
+    try { el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
   function openOverlay(){
     ovFw.innerHTML = "STAGE 1 &mdash; CACHE &bull; FW " + selected;
     ov.className = "ov show";
@@ -370,7 +421,11 @@ a{color:#ff5a52;text-decoration:none;}
     if (!selected){ return; }
     openOverlay();
   };
-  ovGo.onclick = function(){ window.location.href = targetUrl(); };
+  ovGo.onclick = function(){
+    ovGo.className = "cont loading";
+    ovGo.innerHTML = "&#9889; &#1580;&#1575;&#1585;&#1613; &#1575;&#1604;&#1578;&#1588;&#1594;&#1610;&#1604;\u2026 / LAUNCHING<span class=\"spin\"></span>";
+    window.location.href = targetUrl();
+  };
   ovX.onclick  = closeOverlay;
   ov.onclick   = function(e){ if (e.target === ov){ closeOverlay(); } };
 
